@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Mensagem do Dia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #0d47a1, #1976d2);
+      color: white;
+      padding: 20px;
+    }
+    .box {
+      background: rgba(0,0,0,0.3);
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 400px;
+      margin: auto;
+    }
+    audio {
+      width: 100%;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h2>🙏 Mensagem do Dia</h2>
+    <p>Todos os dias uma palavra especial para sua vida.</p>
+
+    <audio id="player" controls autoplay></audio>
+  </div>
+
+  <script>
+    const totalMensagens = 30; 
+    const hoje = new Date();
+    const dia = hoje.getDate();
+
+    const numero = (dia % totalMensagens) + 1;
+
+    document.getElementById("player").src = `mensagem${numero}.mp3`;
+  </script>
+
+</body>
+</html>
