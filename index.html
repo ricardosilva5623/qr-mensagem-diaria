@@ -1,48 +1,69 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Mensagem do Dia</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mensagem do Dia</title>
   <style>
     body {
+      margin: 0;
       font-family: Arial, sans-serif;
-      text-align: center;
-      background: linear-gradient(135deg, #0d47a1, #1976d2);
+      background: linear-gradient(180deg, #0d47a1, #1976d2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
       color: white;
-      padding: 20px;
     }
-    .box {
-      background: rgba(0,0,0,0.3);
-      padding: 20px;
-      border-radius: 12px;
-      max-width: 400px;
-      margin: auto;
+    .card {
+      background: rgba(0,0,0,0.25);
+      padding: 25px 30px;
+      border-radius: 15px;
+      text-align: center;
+      max-width: 380px;
+      width: 90%;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 14px;
+      opacity: 0.9;
     }
     audio {
-      width: 100%;
       margin-top: 15px;
+      width: 100%;
     }
   </style>
 </head>
-
 <body>
 
-  <div class="box">
-    <h2>🙏 Mensagem do Dia</h2>
+  <div class="card">
+    <h1>🙏 Mensagem do Dia</h1>
     <p>Todos os dias uma palavra especial para sua vida.</p>
-
-    <audio id="player" controls autoplay></audio>
+    <audio id="player" controls></audio>
   </div>
 
   <script>
-    const totalMensagens = 30; 
+    const audios = [
+      "A Presença de Deus (1).mp3",
+      "Amor ao proximo.mp3",
+      "Confiança em Deus (1).mp3",
+      "Futuro nas mãos de Deus.mp3",
+      "Gratidão.mp3",
+      "Paz interior.mp3",
+      "Propósito de vida.mp3",
+      "Renovação da Esperança.mp3",
+      "Renovação da Fé.mp3"
+    ];
+
     const hoje = new Date();
-    const dia = hoje.getDate();
+    const dia = hoje.getDate(); 
+    const indice = (dia - 1) % audios.length;
 
-    const numero = (dia % totalMensagens) + 1;
-
-    document.getElementById("player").src = `mensagem${numero}.mp3`;
+    document.getElementById("player").src = audios[indice];
   </script>
 
 </body>
